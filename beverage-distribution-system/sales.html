@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales | Beverage Distribution</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">BDS</div>
+            <div class="brand-text">
+                <h2>Beverage System</h2>
+                <p>Distribution Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Sales Management</h1>
+                <p>Record and manage beverage sales.</p>
+            </div>
+
+            <div class="user-info">
+                <span class="user-avatar">U</span>
+                <span id="userEmail">User</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Available Beverages</h2>
+                    <p>Select products and add them to the sales cart.</p>
+                </div>
+            </div>
+
+            <div class="sales-layout">
+
+                <section class="content-card products-section">
+
+                    <div class="filter-bar">
+                        <input
+                            type="search"
+                            id="productSearch"
+                            placeholder="Search beverage..."
+                        >
+
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="Soft Drinks">Soft Drinks</option>
+                            <option value="Water">Water</option>
+                            <option value="Juice">Juice</option>
+                            <option value="Energy Drinks">Energy Drinks</option>
+                        </select>
+                    </div>
+
+                    <div id="salesProductList" class="sales-product-grid"></div>
+
+                </section>
+
+                <section class="content-card cart-section is-collapsed" id="cartSection">
+
+                    <!-- MOBILE CART TOGGLE -->
+                    <div class="cart-drawer-toggle">
+
+                        <div
+                            class="cart-drag-area"
+                            id="cartDragArea"
+                            aria-label="Drag up to open cart or down to close cart"
+                        >
+                            <span class="cart-drag-handle"></span>
+                        </div>
+
+                        <div class="cart-toggle-info">
+                            <div>
+                                <strong>Sales Cart</strong>
+                                <span id="cartPreviewCount">0 items</span>
+                            </div>
+
+                            <button
+                                type="button"
+                                id="cartToggleBtn"
+                                class="cart-toggle-btn mobile-cart-button"
+                                aria-expanded="false"
+                            >
+                                Open Cart
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <!-- CART CONTENT -->
+                    <div class="cart-content" id="cartContent">
+
+                        <div class="section-heading">
+                            <div>
+                                <h3>Sales Cart</h3>
+                                <p>Selected products</p>
+                            </div>
+                            <span id="cartCount" class="count-badge">0 items</span>
+                        </div>
+
+                        <div id="cartItems" class="cart-items">
+                            <p class="empty-message">No products selected.</p>
+                        </div>
+
+                        <div class="cart-summary">
+                            <div class="total-row">
+                                <span>Total Amount</span>
+                                <strong id="cartTotal">₱0.00</strong>
+                            </div>
+
+                            <button id="confirmSaleBtn" class="primary-btn" disabled>
+                                Confirm Sale
+                            </button>
+
+                            <button id="clearCartBtn" class="outline-btn">
+                                Clear Cart
+                            </button>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+        </section>
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sales.js"></script>
+</body>
+</html>

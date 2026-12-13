@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | Beverage Distribution</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">BDS</div>
+            <div class="brand-text">
+                <h2>Beverage System</h2>
+                <p>Distribution Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="history.html" class="nav-link active">
+                <span class="nav-icon">◷</span>
+                <span>History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Sales History</h1>
+                <p>View and manage your recorded transactions.</p>
+            </div>
+
+            <div class="user-info">
+                <span class="user-avatar">U</span>
+                <span id="userEmail">User</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Transaction Records</h2>
+                    <p>Review previous sales transactions.</p>
+                </div>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="history-summary">
+
+                <div class="summary-card">
+                    <p>Total Transactions</p>
+                    <h2 id="historyTotalTransactions">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Sales</p>
+                    <h2 id="historyTotalSales">₱0.00</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Today's Transactions</p>
+                    <h2 id="historyTodayTransactions">0</h2>
+                </div>
+
+            </div>
+
+            <!-- TRANSACTION HISTORY -->
+            <section class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>All Transactions</h3>
+                        <p>Search and filter your recorded sales.</p>
+                    </div>
+                </div>
+
+                <!-- FILTERS -->
+                <div class="filter-bar history-filter-bar">
+
+                    <input
+                        type="search"
+                        id="historySearch"
+                        placeholder="Search transaction ID..."
+                    >
+
+                    <input
+                        type="date"
+                        id="historyDate"
+                    >
+
+                    <button
+                        type="button"
+                        id="clearHistoryFilters"
+                        class="outline-btn"
+                    >
+                        Clear Filters
+                    </button>
+
+                </div>
+
+                <!-- DESKTOP TABLE -->
+                <div class="table-wrapper history-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Date</th>
+                                <th>Items</th>
+                                <th>Recorded By</th>
+                                <th>Total Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- MOBILE TRANSACTION CARDS -->
+                <div id="historyCards" class="history-cards"></div>
+
+            </section>
+
+        </section>
+    </main>
+
+    <!-- TRANSACTION DETAILS MODAL -->
+    <div id="historyModal" class="modal">
+
+        <div class="modal-content history-modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Transaction Details</h2>
+                    <p>Complete information about this transaction.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeHistoryModal"
+                    class="close-btn"
+                >
+                    &times;
+                </button>
+            </div>
+
+            <div id="transactionDetails"></div>
+
+        </div>
+
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/history.js"></script>
+
+</body>
+</html>

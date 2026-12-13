@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory | Beverage Distribution</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="brand-icon">BDS</div>
+            <div class="brand-text">
+                <h2>Beverage System</h2>
+                <p>Distribution Management</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="sales.html" class="nav-link">
+                <span class="nav-icon">▤</span>
+                <span>Sales</span>
+            </a>
+
+            <a href="inventory.html" class="nav-link">
+                <span class="nav-icon">▣</span>
+                <span>Inventory</span>
+            </a>
+
+            <a href="history.html" class="nav-link">
+                <span class="nav-icon">◷</span>
+                <span>History</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="logoutBtn" class="logout-btn">
+                <span class="nav-icon">⇥</span>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Inventory Management</h1>
+                <p>Monitor and manage beverage stocks.</p>
+            </div>
+
+            <div class="user-info">
+                <span class="user-avatar">U</span>
+                <span id="userEmail">User</span>
+            </div>
+        </header>
+
+        <section class="page-content">
+
+            <div class="page-heading">
+                <div>
+                    <h2>Product Inventory</h2>
+                    <p>View available beverages and update their stock information.</p>
+                </div>
+
+                <button id="addProductBtn" class="primary-btn">
+                    + Add Product
+                </button>
+            </div>
+
+            <div class="inventory-summary">
+
+                <div class="summary-card">
+                    <p>Total Products</p>
+                    <h2 id="inventoryTotalProducts">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Total Stock Units</p>
+                    <h2 id="inventoryTotalStock">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <p>Low Stock Items</p>
+                    <h2 id="inventoryLowStock">0</h2>
+                </div>
+
+            </div>
+
+            <section class="content-card">
+
+                <div class="filter-bar">
+                    <input
+                        type="search"
+                        id="inventorySearch"
+                        placeholder="Search product..."
+                    >
+
+                    <select id="inventoryCategory">
+                        <option value="All">All Categories</option>
+                        <option value="Soft Drinks">Soft Drinks</option>
+                        <option value="Water">Water</option>
+                        <option value="Juice">Juice</option>
+                        <option value="Energy Drinks">Energy Drinks</option>
+                    </select>
+
+                    <select id="stockFilter">
+                        <option value="All">All Stock Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Low Stock">Low Stock</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                    </select>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </section>
+    </main>
+
+    <!-- Add / Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2 id="modalTitle">Add New Product</h2>
+                    <p>Enter the beverage product information.</p>
+                </div>
+
+                <button type="button" id="closeModalBtn" class="close-btn">
+                    &times;
+                </button>
+            </div>
+
+            <form id="productForm">
+
+                <input type="hidden" id="productId">
+
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input
+                        type="text"
+                        id="productName"
+                        placeholder="Enter product name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="productCategory">Category</label>
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Soft Drinks">Soft Drinks</option>
+                        <option value="Water">Water</option>
+                        <option value="Juice">Juice</option>
+                        <option value="Energy Drinks">Energy Drinks</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="productPrice">Selling Price (₱)</label>
+                        <input
+                            type="number"
+                            id="productPrice"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productStock">Stock Quantity</label>
+                        <input
+                            type="number"
+                            id="productStock"
+                            min="0"
+                            step="1"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="productThreshold">Low Stock Warning Level</label>
+                    <input
+                        type="number"
+                        id="productThreshold"
+                        min="0"
+                        step="1"
+                        value="10"
+                        required
+                    >
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" id="cancelModalBtn" class="outline-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="primary-btn">
+                        Save Product
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Restock Product Modal -->
+    <div id="restockModal" class="modal">
+        <div class="modal-content restock-modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Restock Product</h2>
+                    <p>Add more units to the product inventory.</p>
+                </div>
+
+                <button type="button" id="closeRestockModalBtn" class="close-btn">
+                    &times;
+                </button>
+            </div>
+
+            <form id="restockForm">
+
+                <div class="form-group">
+                    <label for="restockProductName">Product Name</label>
+                    <input
+                        type="text"
+                        id="restockProductName"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="restockCurrentStock">Current Stock</label>
+                    <input
+                        type="text"
+                        id="restockCurrentStock"
+                        readonly
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="restockQuantity">Quantity to Add</label>
+                    <input
+                        type="number"
+                        id="restockQuantity"
+                        placeholder="Enter quantity to add"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="modal-actions">
+                    <button
+                        type="button"
+                        id="cancelRestockModalBtn"
+                        class="outline-btn"
+                    >
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="secondary-btn">
+                        Restock
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/inventory.js"></script>
+</body>
+</html>
